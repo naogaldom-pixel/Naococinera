@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banderillas - Nao cocinera</title>
+  <style>
+    :root {
+      --primary-color: #2e7d32;
+      --secondary-color: #1565c0;
+      --accent-color: #f800aa;
+      --background-gradient: linear-gradient(135deg, #bcfff8, #91d7ff);
+      --header-gradient: linear-gradient(90deg, #3fa9a8, #43f1a3, #71f9c0);
+      --card-bg: #fff;
+      --text-color: #333;
+      --shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .dark-mode {
+      --primary-color: #4caf50;
+      --secondary-color: #42a5f5;
+      --accent-color: #ff4081;
+      --background-gradient: linear-gradient(135deg, #1a2e2b, #1e3a5f);
+      --header-gradient: linear-gradient(90deg, #2d5f5e, #2d7d5a, #3a8c6e);
+      --card-bg: #333;
+      --text-color: #f5f5f5;
+      --shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--background-gradient);
+      color: var(--text-color);
+      transition: background 0.4s, color 0.4s;
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: var(--header-gradient);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background 0.4s;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    nav ul {
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: var(--header-gradient);
+      width: 200px;
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 10px 0;
+      border-radius: 0 0 0 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 1001;
+    }
+
+    nav ul li {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+      display: block;
+      padding: 8px 0;
+    }
+
+    nav ul li a:hover {
+      color: #ffe0b2;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    nav ul.active {
+      display: flex;
+    }
+
+    .menu-toggle {
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #fff;
+      background: none;
+      border: none;
+    }
+
+    .dark-mode-toggle {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    .contenedor {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .receta {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .receta:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+      color: var(--primary-color);
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: var(--secondary-color);
+      margin-top: 20px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 20px;
+      background: var(--accent-color);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .volver:hover {
+      background: var(--primary-color);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .galeria img {
+      width: 300px;       
+      height: 200px;      
+      object-fit: cover;  
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+    }
+
+    /* INFORMACIÓN ADICIONAL */
+    .info-extra {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      margin-top: 30px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    .info-item {
+      text-align: center;
+      padding: 15px;
+      background: rgba(0,0,0,0.05);
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .dark-mode .info-item {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .info-item h4 {
+      margin: 0 0 10px 0;
+      color: var(--secondary-color);
+    }
+
+    /* RESPONSIVE */
+    @media(min-width:769px){
+      nav ul {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        background: none;
+        width: auto;
+        gap: 20px;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    @media(max-width:768px){
+      .galeria {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .galeria img {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍴 Nao cocinera</div>
+
+  <div class="nav-actions">
+    <button class="dark-mode-toggle" id="dark-mode-toggle">🌙</button>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+  </div>
+
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="receta1.html">Tortillas</a></li>
+      <li><a href="receta2.html">Banderillas</a></li>
+      <li><a href="receta3.html">Ramen</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="contenedor">
+  <h1>🍡 Banderillas Coreanas</h1>
+  
+  <div class="galeria">
+    <img src="bande.jpg" alt="Banderillas coreanas preparadas">
+    <img src="bande2.jpg" alt="Banderillas listas para servir">
+  </div>
+
+  <div class="receta">
+    <h2>Receta de Banderillas Coreanas (Kkochi)</h2>
+    <p>Las banderillas coreanas son brochetas deliciosas y coloridas, perfectas como aperitivo o comida callejera. Esta versión combina carne y verduras con sabores asiáticos.</p>
+
+    <h3>Ingredientes</h3>
+    <ul>
+      <li><strong>Para el arroz:</strong></li>
+      <li>1 taza de arroz de grano corto</li>
+      <li>1 taza y media de agua</li>
+      <li>1 cucharadita de aceite de sésamo</li>
+      <li>Sal al gusto</li>
+      
+      <li><strong>Para las brochetas:</strong></li>
+      <li>300g de carne de res picada (o tofu para opción vegetariana)</li>
+      <li>1 zanahoria, picada en cubos pequeños</li>
+      <li>1 pepino, picado en cubos</li>
+      <li>1 pimiento rojo, picado en cuadros</li>
+      <li>1 cebolla pequeña, picada en trozos</li>
+      <li>2 cucharadas de aceite de sésamo</li>
+      <li>2 cucharadas de salsa de soja</li>
+      <li>1 cucharadita de jengibre rallado</li>
+      <li>1 diente de ajo, picado</li>
+      <li>Sal y pimienta al gusto</li>
+      <li>Palillos o brochetas de bambú</li>
+    </ul>
+
+    <h3>Preparación</h3>
+    <p>
+      1. <strong>Preparar el arroz:</strong> Lava el arroz hasta que el agua salga clara. Cocínalo con el agua según las instrucciones del paquete. Una vez cocido, mezcla con aceite de sésamo y sal. Reserva.<br><br>
+      
+      2. <strong>Preparar los ingredientes:</strong> Pica todas las verduras en trozos del mismo tamaño para que se cocinen uniformemente.<br><br>
+      
+      3. <strong>Cocinar la carne:</strong> En un sartén, saltea la carne picada con un poco de aceite hasta que esté dorada. Agrega el ajo y jengibre, cocina por 1 minuto más. Añade la salsa de soja y mezcla bien. Retira del fuego.<br><br>
+      
+      4. <strong>Saltear las verduras:</strong> En el mismo sartén, saltea las verduras por 3-4 minutos hasta que estén tiernas pero crujientes. Sazona con sal y pimienta.<br><br>
+      
+      5. <strong>Armar las brochetas:</strong> Remoja los palillos de bambú en agua por 30 minutos para evitar que se quemen. Ensarta alternando trozos de carne y las diferentes verduras en los palillos.<br><br>
+      
+      6. <strong>Servir:</strong> Sirve las brochetas calientes acompañadas del arroz al sésamo. Puedes decorar con semillas de sésamo tostadas y servir con salsa de soja adicional al gusto.
+    </p>
+  </div>
+
+  <div class="info-extra">
+    <h3>Consejos y Variaciones</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <h4>💡 Consejo</h4>
+        <p>Remoja siempre los palillos de bambú antes de usarlos para evitar que se quemen al cocinar.</p>
+      </div>
+      <div class="info-item">
+        <h4>🌶 Variación Picante</h4>
+        <p>Añade gochujang (pasta de chile coreana) a la carne para un sabor picante auténtico.</p>
+      </div>
+      <div class="info-item">
+        <h4>⏱ Tiempo</h4>
+        <p>Preparación: 25 min<br>Cocción: 20 min<br>Total: 45 min</p>
+      </div>
+      <div class="info-item">
+        <h4>🍽 Porciones</h4>
+        <p>Rinde aproximadamente 8-10 banderillas</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="index.html" class="volver">⬅ Volver al inicio</a>
+</main>
+
+<script>
+  // Menú hamburguesa
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  // Cerrar menú al hacer clic en un enlace (en móviles)
+  document.querySelectorAll('#nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 769) {
+        navLinks.classList.remove('active');
+      }
+    });
+  });
+
+  // Dark mode
+  const darkToggle = document.getElementById('dark-mode-toggle');
+  
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    // Cambiar el ícono según el modo
+    darkToggle.textContent = document.body.classList.contains('dark-mode') ? '☀' : '🌙';
+    localStorage.setItem('dark-mode', document.body.classList.contains('dark-mode'));
+  });
+
+  // Verificar modo oscuro guardado
+  if(localStorage.getItem('dark-mode') === 'true'){
+    document.body.classList.add('dark-mode');
+    darkToggle.textContent = '☀';
+  }
+</script>
+
+</body>
+</html>

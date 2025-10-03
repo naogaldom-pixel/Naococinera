@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tortillas - Nao cocinera</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #b2d1ff, #fa9cc1);
+      color: #333;
+      transition: background 0.4s, color 0.4s;
+      min-height: 100vh;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: linear-gradient(90deg,#fe8cc5,#ff6fb7,#f9719e);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: background 0.4s;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    nav ul {
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: linear-gradient(90deg, #5e79c2, #916fff);
+      width: 200px;
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 10px 0;
+      border-radius: 0 0 0 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 1001;
+    }
+
+    nav ul li {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+      display: block;
+      padding: 8px 0;
+    }
+
+    nav ul li a:hover {
+      color: #ffe0b2;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    nav ul.active {
+      display: flex;
+    }
+
+    .menu-toggle {
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: #fff;
+      background: none;
+      border: none;
+    }
+
+    .dark-mode-toggle {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    /* CONTENIDO */
+    .contenedor {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .receta {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .receta:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+    }
+
+    h1 {
+      color: #bf360c;
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #bf360c;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #bf360c;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: #6a1b9a;
+      margin-top: 20px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    p {
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 20px;
+      background: #f800aa;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .volver:hover {
+      background: #bf360c;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    /* GALERÍA */
+    .galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .galeria img {
+      width: 300px;       
+      height: 200px;      
+      object-fit: cover;  
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+    }
+
+    /* INFORMACIÓN ADICIONAL */
+    .info-extra {
+      background: #fff;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      margin-top: 30px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 15px;
+    }
+
+    .info-item {
+      text-align: center;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .info-item h4 {
+      margin: 0 0 10px 0;
+      color: #6a1b9a;
+    }
+
+    /* DARK MODE */
+    .dark-mode {
+      background: #121212;
+      color: #f1f1f1;
+    }
+
+    .dark-mode header {
+      background: linear-gradient(90deg, #2d2d2d, #444, #3a3a3a);
+    }
+
+    .dark-mode nav ul {
+      background: linear-gradient(90deg, #3a3a3a, #555);
+    }
+
+    .dark-mode .receta {
+      background: #333;
+      color: #f1f1f1;
+    }
+
+    .dark-mode .info-extra {
+      background: #333;
+      color: #f1f1f1;
+    }
+
+    .dark-mode .info-item {
+      background: #444;
+      color: #f1f1f1;
+    }
+
+    .dark-mode h1, .dark-mode h2 {
+      color: #ff7043;
+    }
+
+    .dark-mode h3 {
+      color: #ab47bc;
+    }
+
+    /* RESPONSIVE */
+    @media(min-width:769px){
+      nav ul {
+        position: static;
+        display: flex;
+        flex-direction: row;
+        background: none;
+        width: auto;
+        gap: 20px;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    @media(max-width:768px){
+      .galeria {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .galeria img {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍴 Nao cocinera</div>
+
+  <div class="nav-actions">
+    <button class="dark-mode-toggle" id="dark-mode-toggle">🌙</button>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+  </div>
+
+  <nav>
+    <ul id="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="receta1.html">Tortillas</a></li>
+      <li><a href="receta2.html">Banderillas</a></li>
+      <li><a href="receta3.html">Ramen</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="contenedor">
+  <h1>🌽 Tortillas Caseras</h1>
+  
+  <div class="galeria">
+    <img src="TORTI.jpg" alt="Masa para tortillas">
+    <img src="TACO.jpg" alt="Tacos con tortillas recién hechas">
+  </div>
+
+  <div class="receta">
+    <h2>Receta de Tortillas de Maíz</h2>
+    <p>Las tortillas de maíz son la base de la cocina mexicana. Con esta receta podrás preparar tortillas caseras, frescas y deliciosas para acompañar tus platillos favoritos.</p>
+
+    <h3>Ingredientes</h3>
+    <ul>
+      <li>2 tazas de harina de maíz (masa harina)</li>
+      <li>1/2 cucharadita de sal</li>
+      <li>1 1/4 tazas de agua tibia (aproximadamente)</li>
+      <li>1 cucharada de aceite vegetal (opcional, para mayor flexibilidad)</li>
+    </ul>
+
+    <h3>Preparación</h3>
+    <p>
+      1. En un tazón grande, mezcla la harina de maíz y la sal.<br>
+      2. Agrega el agua tibia poco a poco mientras mezclas con las manos hasta obtener una masa suave y homogénea.<br>
+      3. Si la masa está muy seca, añade un poco más de agua; si está muy pegajosa, agrega un poco más de harina.<br>
+      4. Amasa durante 5-7 minutos hasta que la masa esté suave y elástica.<br>
+      5. Cubre la masa con un paño húmedo o plástico y deja reposar durante 30 minutos.<br>
+      6. Divide la masa en 12-14 porciones iguales y forma bolitas.<br>
+      7. Aplasta cada bolita con un rodillo o usando una prensa para tortillas entre dos plásticos, hasta obtener un círculo delgado de unos 15 cm de diámetro.<br>
+      8. Calienta un comal o sartén a fuego medio-alto.<br>
+      9. Cocina cada tortilla durante 30-45 segundos por cada lado, hasta que estén ligeramente doradas y aparezcan pequeñas burbujas.<br>
+      10. Mantén las tortillas calientes en un tortillero o envueltas en un paño de cocina limpio.<br>
+      11. ¡Sirve inmediatamente y disfruta!
+    </p>
+  </div>
+
+  <div class="info-extra">
+    <h3>Consejos y Variaciones</h3>
+    <div class="info-grid">
+      <div class="info-item">
+        <h4>💡 Consejo</h4>
+        <p>Para tortillas más suaves, añade una cucharadita de manteca vegetal a la masa.</p>
+      </div>
+      <div class="info-item">
+        <h4>🌶 Variación</h4>
+        <p>Agrega hierbas finas o chile en polvo a la masa para tortillas con sabor.</p>
+      </div>
+      <div class="info-item">
+        <h4>⏱ Tiempo</h4>
+        <p>Preparación: 15 min<br>Reposo: 30 min<br>Cocción: 20 min</p>
+      </div>
+      <div class="info-item">
+        <h4>🍽 Porciones</h4>
+        <p>Rinde aproximadamente 12-14 tortillas</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="index.html" class="volver">⬅ Volver al inicio</a>
+</main>
+
+<script>
+  // Menú hamburguesa
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+  
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  // Cerrar menú al hacer clic en un enlace (en móviles)
+  document.querySelectorAll('#nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 769) {
+        navLinks.classList.remove('active');
+      }
+    });
+  });
+
+  // Dark mode
+  const darkToggle = document.getElementById('dark-mode-toggle');
+  
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    // Cambiar el ícono según el modo
+    darkToggle.textContent = document.body.classList.contains('dark-mode') ? '☀' : '🌙';
+    localStorage.setItem('dark-mode', document.body.classList.contains('dark-mode'));
+  });
+
+  // Verificar modo oscuro guardado
+  if(localStorage.getItem('dark-mode') === 'true'){
+    document.body.classList.add('dark-mode');
+    darkToggle.textContent = '☀';
+  }
+</script>
+
+</body>
+</html>
+
